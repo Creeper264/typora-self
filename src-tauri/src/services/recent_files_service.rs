@@ -1,6 +1,5 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::PathBuf;
 use std::sync::Mutex;
 
 use crate::utils::paths::get_recent_files_path;

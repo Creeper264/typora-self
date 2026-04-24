@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { File, Clock, X } from 'lucide-react';
 import { useFileStore } from '../../stores/fileStore';
-import { useUIStore } from '../../stores/uiStore';
 import * as bridge from '../../lib/tauri-bridge';
 
 interface QuickOpenItem {

@@ -2,8 +2,15 @@ import { useTranslation } from 'react-i18next';
 import { useUIStore } from '../../stores/uiStore';
 import { FileExplorer } from '../file-explorer/FileExplorer';
 import { OutlineView } from '../outline/OutlineView';
+import type { HeadingItem } from '../../types/editor';
 
-export function Sidebar() {
+interface SidebarProps {
+  headings?: HeadingItem[];
+  activeHeadingId?: string | null;
+  onHeadingClick?: (heading: HeadingItem) => void;
+}
+
+export function Sidebar({ headings, activeHeadingId, onHeadingClick }: SidebarProps) {
   const { t } = useTranslation();
   const { sidebarTab, setSidebarTab, sidebarWidth } = useUIStore();
 
@@ -38,7 +45,15 @@ export function Sidebar() {
 
       {/* Tab content */}
       <div className="flex-1 overflow-hidden">
-        {sidebarTab === 'files' ? <FileExplorer /> : <OutlineView />}
+        {sidebarTab === 'files' ? (
+          <FileExplorer />
+        ) : (
+          <OutlineView
+            headings={headings}
+            activeHeadingId={activeHeadingId}
+            onHeadingClick={onHeadingClick}
+          />
+        )}
       </div>
     </div>
   );

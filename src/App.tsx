@@ -1,20 +1,22 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MilkdownEditor } from './components/editor/MilkdownEditor';
 import { SourceModeEditor } from './components/editor/SourceModeEditor';
 import { TabBar } from './components/tabs/TabBar';
 import { Sidebar } from './components/layout/Sidebar';
 import { StatusBar } from './components/layout/StatusBar';
+import { FindReplaceBar } from './components/search/FindReplaceBar';
+import { QuickOpen } from './components/command-palette/QuickOpen';
 import { useEditorStore } from './stores/editorStore';
 import { useFileStore } from './stores/fileStore';
 import { useUIStore } from './stores/uiStore';
 import { useSettingsStore } from './stores/settingsStore';
 import { useTheme } from './hooks/useTheme';
-import { countWords, countCharacters, extractHeadings } from './lib/text-utils';
+import { useSearch } from './hooks/useSearch';
+import { countWords, countCharacters } from './lib/text-utils';
 import * as bridge from './lib/tauri-bridge';
 import type { MilkdownEditorRef } from './components/editor/MilkdownEditor';
 import type { SourceModeEditorRef } from './components/editor/SourceModeEditor';
-import type { HeadingItem } from './types/editor';
 
 export default function App() {
   const { t } = useTranslation();
@@ -33,7 +35,11 @@ export default function App() {
 
   const showSidebar = useUIStore((s) => s.showSidebar);
   const showStatusBar = useUIStore((s) => s.showStatusBar);
+  const showFindReplace = useUIStore((s) => s.showFindReplace);
+  const showQuickOpen = useUIStore((s) => s.showQuickOpen);
   const toggleFindReplace = useUIStore((s) => s.toggleFindReplace);
+  const toggleQuickOpen = useUIStore((s) => s.toggleQuickOpen);
+  const hideAllOverlays = useUIStore((s) => s.hideAllOverlays);
 
   const { showLineNumber } = useSettingsStore();
 
@@ -41,27 +47,35 @@ export default function App() {
   const milkdownRef = useRef<MilkdownEditorRef>(null);
   const sourceRef = useRef<SourceModeEditorRef>(null);
 
-  // State
-  const [, setHeadings] = useState<HeadingItem[]>([]);
-
   // Current content
   const currentContent = activeTab?.content || '';
 
+  // Find & Replace
+  const [showReplace, setShowReplace] = useState(false);
+  const search = useSearch({
+    content: currentContent,
+    onReplace: useCallback(
+      (newContent: string) => {
+        if (activeTab) {
+          updateTabContent(activeTab.id, newContent);
+        }
+      },
+      [activeTab, updateTabContent]
+    ),
+  });
+
   // Handle content change
-  const handleContentChange = useCallback((content: string) => {
-    if (activeTab) {
-      updateTabContent(activeTab.id, content);
-
-      // Update counts
-      const words = countWords(content);
-      const chars = countCharacters(content);
-      setCounts(words, chars, 0);
-
-      // Update headings
-      const newHeadings = extractHeadings(content);
-      setHeadings(newHeadings);
-    }
-  }, [activeTab, updateTabContent, setCounts]);
+  const handleContentChange = useCallback(
+    (content: string) => {
+      if (activeTab) {
+        updateTabContent(activeTab.id, content);
+        const words = countWords(content);
+        const chars = countCharacters(content);
+        setCounts(words, chars, 0);
+      }
+    },
+    [activeTab, updateTabContent, setCounts]
+  );
 
   // File operations
   const handleNewFile = useCallback(() => {
@@ -107,8 +121,8 @@ export default function App() {
   }, [activeTab, setDirty]);
 
   // Keyboard shortcuts
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
       const isCtrl = e.ctrlKey || e.metaKey;
 
       if (isCtrl && e.key === 'n') {
@@ -126,20 +140,36 @@ export default function App() {
       } else if (isCtrl && e.key === 'f') {
         e.preventDefault();
         toggleFindReplace();
+      } else if (isCtrl && e.key === 'p') {
+        e.preventDefault();
+        toggleQuickOpen();
       } else if (e.key === 'F8') {
         e.preventDefault();
         useEditorStore.getState().setFocusMode(!isFocusMode);
+      } else if (e.key === 'Escape') {
+        if (showFindReplace || showQuickOpen) {
+          hideAllOverlays();
+        }
       }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNewFile, handleOpenFile, handleSaveFile, toggleMode, toggleFindReplace, isFocusMode]);
+    },
+    [
+      handleNewFile,
+      handleOpenFile,
+      handleSaveFile,
+      toggleMode,
+      toggleFindReplace,
+      toggleQuickOpen,
+      isFocusMode,
+      showFindReplace,
+      showQuickOpen,
+      hideAllOverlays,
+    ]
+  );
 
   // Welcome screen when no tabs are open
   if (!activeTab) {
     return (
-      <div className="h-screen w-screen flex flex-col">
+      <div className="h-screen w-screen flex flex-col" onKeyDown={handleKeyDown as unknown as React.KeyboardEventHandler}>
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center space-y-6">
             <h1 className="text-3xl font-bold text-[var(--color-foreground)]">
@@ -172,7 +202,12 @@ export default function App() {
   }
 
   return (
-    <div className={`h-screen w-screen flex flex-col ${isDark ? 'dark' : ''} ${isFocusMode ? 'focus-mode' : ''}`}>
+    <div
+      className={`h-screen w-screen flex flex-col ${isDark ? 'dark' : ''} ${
+        isFocusMode ? 'focus-mode' : ''
+      }`}
+      onKeyDown={handleKeyDown as unknown as React.KeyboardEventHandler}
+    >
       {/* Tab bar */}
       <TabBar />
 
@@ -183,8 +218,37 @@ export default function App() {
 
         {/* Editor area */}
         <div className="flex-1 flex flex-col overflow-hidden">
+          {/* Find & Replace Bar */}
+          {showFindReplace && (
+            <FindReplaceBar
+              query={search.query}
+              replaceQuery={search.replaceQuery}
+              isCaseSensitive={search.isCaseSensitive}
+              isWholeWord={search.isWholeWord}
+              isRegex={search.isRegex}
+              matchCount={search.matchCount}
+              currentMatchIndex={search.currentMatchIndex}
+              showReplace={showReplace}
+              onQueryChange={search.setQuery}
+              onReplaceQueryChange={search.setReplaceQuery}
+              onCaseSensitiveChange={search.setCaseSensitive}
+              onWholeWordChange={search.setWholeWord}
+              onRegexChange={search.setRegex}
+              onFindNext={search.findNext}
+              onFindPrevious={search.findPrevious}
+              onReplaceCurrent={search.replaceCurrent}
+              onReplaceAll={search.replaceAll}
+              onClose={() => toggleFindReplace()}
+              onToggleReplace={() => setShowReplace((v) => !v)}
+            />
+          )}
+
           {/* Editor */}
-          <div className={`flex-1 overflow-hidden bg-[var(--editor-bg)] ${isFocusMode ? 'focus-mode' : ''}`}>
+          <div
+            className={`flex-1 overflow-hidden bg-[var(--editor-bg)] ${
+              isFocusMode ? 'focus-mode' : ''
+            }`}
+          >
             {editorMode === 'wysiwyg' ? (
               <MilkdownEditor
                 ref={milkdownRef}
@@ -206,6 +270,9 @@ export default function App() {
 
       {/* Status bar */}
       {showStatusBar && <StatusBar />}
+
+      {/* Quick Open Modal */}
+      {showQuickOpen && <QuickOpen onClose={() => toggleQuickOpen()} />}
     </div>
   );
 }

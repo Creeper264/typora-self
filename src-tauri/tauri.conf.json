@@ -36,16 +36,56 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "publisher": "Typora Self",
+    "copyright": "Copyright 2024-2026 Typora Self Contributors. MIT licensed.",
+    "category": "Productivity",
+    "shortDescription": "A Typora-like Markdown desktop editor",
+    "longDescription": "Typora Self is a sleek Markdown desktop editor featuring WYSIWYG editing powered by Milkdown, source mode with CodeMirror, file management with multi-tab support, outline navigation, find & replace, math rendering, Mermaid diagrams, syntax-highlighted code blocks, theme system, and HTML/PDF export.",
     "windows": {
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "SimpChinese",
+          "TradChinese"
+        ]
       }
-    }
+    },
+    "linux": {
+      "deb": {
+        "depends": []
+      },
+      "appimage": {
+        "bundleMediaFramework": false
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": ["md"],
+        "name": "Markdown",
+        "mimeType": "text/markdown",
+        "role": "Editor"
+      },
+      {
+        "ext": ["markdown"],
+        "name": "Markdown",
+        "mimeType": "text/markdown",
+        "role": "Editor"
+      },
+      {
+        "ext": ["mdx"],
+        "name": "MDX",
+        "mimeType": "text/mdx",
+        "role": "Editor"
+      }
+    ]
   },
   "plugins": {
     "updater": {
       "pubkey": "",
-      "endpoints": []
+      "endpoints": [
+        "https://github.com/typora-self/typora-self/releases/latest/download/latest.json"
+      ]
     }
   }
 }

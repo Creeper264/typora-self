@@ -1,8 +1,10 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { useFileStore } from '../../stores/fileStore';
 import { useEditorStore } from '../../stores/editorStore';
-import { MilkdownEditor, MilkdownEditorRef } from '../editor/MilkdownEditor';
-import { SourceModeEditor, SourceModeEditorRef } from '../editor/SourceModeEditor';
+import { MilkdownEditor } from '../editor/MilkdownEditor';
+import type { MilkdownEditorRef } from '../editor/MilkdownEditor';
+import { SourceModeEditor } from '../editor/SourceModeEditor';
+import type { SourceModeEditorRef } from '../editor/SourceModeEditor';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { useTheme } from '../../hooks/useTheme';
 

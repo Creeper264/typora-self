@@ -112,17 +112,17 @@ export async function saveHtmlFile(html: string, path: string): Promise<void> {
 }
 
 // Types
-interface DirEntry {
+export interface DirEntry {
   name: string;
   path: string;
   isDirectory: boolean;
   isFile: boolean;
 }
 
-interface BackupInfo {
+export interface BackupInfo {
   id: string;
-  filePath: string;
-  createdAt: number;
+  file_path: string;
+  created_at: number;
   size: number;
 }
 
