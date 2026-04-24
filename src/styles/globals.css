@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for theming */
+:root {
+  /* Light theme colors (default) */
+  --color-primary: #1a1a1a;
+  --color-secondary: #4a4a4a;
+  --color-accent: #0d7377;
+  --color-background: #fafafa;
+  --color-foreground: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  
+  /* Editor specific */
+  --editor-bg: #ffffff;
+  --editor-text: #1a1a1a;
+  --editor-selection: #b4d5fe;
+  --editor-cursor: #000000;
+  --editor-line-number: #9ca3af;
+  --editor-gutter-bg: #f8f9fa;
+  
+  /* Syntax highlighting */
+  --syntax-keyword: #0000ff;
+  --syntax-string: #a31515;
+  --syntax-number: #098658;
+  --syntax-comment: #008000;
+  --syntax-function: #795e26;
+  --syntax-variable: #001080;
+}
+
+.dark {
+  --color-primary: #f5f5f5;
+  --color-secondary: #a3a3a3;
+  --color-accent: #38bdf8;
+  --color-background: #171717;
+  --color-foreground: #f5f5f5;
+  --color-muted: #737373;
+  --color-border: #404040;
+  
+  --editor-bg: #1f1f1f;
+  --editor-text: #e5e5e5;
+  --editor-selection: #264f78;
+  --editor-cursor: #ffffff;
+  --editor-line-number: #6b7280;
+  --editor-gutter-bg: #252526;
+  
+  --syntax-keyword: #569cd6;
+  --syntax-string: #ce9178;
+  --syntax-number: #b5cea8;
+  --syntax-comment: #6a9955;
+  --syntax-function: #dcdcaa;
+  --syntax-variable: #9cdcfe;
+}
+
+/* Base styles */
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--editor-selection);
+}

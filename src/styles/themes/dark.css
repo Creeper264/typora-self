@@ -1,0 +1,51 @@
+/* Dark theme variables */
+.dark {
+  --color-primary: #f5f5f5;
+  --color-secondary: #a3a3a3;
+  --color-accent: #38bdf8;
+  --color-background: #171717;
+  --color-foreground: #f5f5f5;
+  --color-muted: #737373;
+  --color-border: #404040;
+  
+  --editor-bg: #1f1f1f;
+  --editor-text: #e5e5e5;
+  --editor-selection: #264f78;
+  --editor-cursor: #ffffff;
+}
+
+/* Sidebar */
+.sidebar-dark {
+  background: #1a1a1a;
+  border-right: 1px solid #2d2d2d;
+}
+
+/* Tab bar */
+.tab-bar-dark {
+  background: #252526;
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.tab-item-dark {
+  background: transparent;
+  color: #737373;
+}
+
+.tab-item-dark.active {
+  background: #1f1f1f;
+  color: #f5f5f5;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Status bar */
+.status-bar-dark {
+  background: #252526;
+  border-top: 1px solid #2d2d2d;
+  color: #737373;
+}
+
+/* Title bar */
+.title-bar-dark {
+  background: #252526;
+  border-bottom: 1px solid #2d2d2d;
+}

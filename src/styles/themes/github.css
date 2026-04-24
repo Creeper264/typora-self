@@ -1,0 +1,97 @@
+/* GitHub-flavored content theme */
+
+.milkdown-editor.github-theme {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+}
+
+.milkdown-editor.github-theme h1 {
+  font-weight: 600;
+  padding-bottom: 0.3em;
+  font-size: 2em;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.milkdown-editor.github-theme h2 {
+  font-weight: 600;
+  padding-bottom: 0.3em;
+  font-size: 1.5em;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.milkdown-editor.github-theme h3 {
+  font-weight: 600;
+  font-size: 1.25em;
+}
+
+.milkdown-editor.github-theme h4 {
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.milkdown-editor.github-theme h5,
+.milkdown-editor.github-theme h6 {
+  font-weight: 600;
+  font-size: 0.875em;
+  color: #57606a;
+}
+
+.milkdown-editor.github-theme code {
+  background-color: rgba(175, 184, 193, 0.2);
+  border-radius: 6px;
+  font-size: 0.85em;
+  margin: 0;
+  padding: 0.2em 0.4em;
+}
+
+.milkdown-editor.github-theme pre {
+  background-color: #f6f8fa;
+  border-radius: 6px;
+  font-size: 0.85em;
+  line-height: 1.45;
+  overflow: auto;
+  padding: 16px;
+}
+
+.milkdown-editor.github-theme blockquote {
+  border-left: 0.25em solid #d0d7de;
+  color: #57606a;
+  margin: 1em 0;
+  padding: 0.5em 1em;
+}
+
+.milkdown-editor.github-theme table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.milkdown-editor.github-theme th,
+.milkdown-editor.github-theme td {
+  border: 1px solid #d0d7de;
+  padding: 10px 14px;
+}
+
+.milkdown-editor.github-theme th {
+  background-color: #f6f8fa;
+  font-weight: 600;
+}
+
+.milkdown-editor.github-theme tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+
+.milkdown-editor.github-theme img {
+  background-color: #fff;
+  border-radius: 6px;
+  box-sizing: content-box;
+  max-width: 100%;
+}
+
+.milkdown-editor.github-theme hr {
+  background-color: #d0d7de;
+  border: 0;
+  height: 0.25em;
+  margin: 24px 0;
+  padding: 0;
+}

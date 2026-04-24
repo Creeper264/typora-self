@@ -1,0 +1,141 @@
+{
+  "app": {
+    "name": "Typora Self",
+    "untitled": "未命名"
+  },
+  "menu": {
+    "file": "文件",
+    "edit": "编辑",
+    "view": "视图",
+    "insert": "插入",
+    "format": "格式",
+    "help": "帮助"
+  },
+  "file": {
+    "new": "新建",
+    "open": "打开...",
+    "save": "保存",
+    "saveAs": "另存为...",
+    "export": "导出",
+    "exportHtml": "导出为 HTML",
+    "exportPdf": "导出为 PDF",
+    "recentFiles": "最近文件",
+    "clearRecent": "清除最近",
+    "close": "关闭",
+    "closeOthers": "关闭其他",
+    "closeAll": "全部关闭"
+  },
+  "edit": {
+    "undo": "撤销",
+    "redo": "重做",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "selectAll": "全选",
+    "find": "查找",
+    "replace": "替换",
+    "findReplace": "查找和替换"
+  },
+  "view": {
+    "toggleSidebar": "切换侧边栏",
+    "toggleOutline": "切换大纲",
+    "toggleStatusBar": "切换状态栏",
+    "toggleSourceMode": "切换源码模式",
+    "focusMode": "专注模式",
+    "typewriterMode": "打字机模式"
+  },
+  "insert": {
+    "image": "图片",
+    "link": "链接",
+    "table": "表格",
+    "codeBlock": "代码块",
+    "mathBlock": "数学公式块",
+    "horizontalRule": "水平分割线"
+  },
+  "format": {
+    "bold": "粗体",
+    "italic": "斜体",
+    "strikethrough": "删除线",
+    "inlineCode": "行内代码",
+    "heading": "标题",
+    "heading1": "一级标题",
+    "heading2": "二级标题",
+    "heading3": "三级标题",
+    "heading4": "四级标题",
+    "heading5": "五级标题",
+    "heading6": "六级标题",
+    "paragraph": "正文",
+    "quote": "引用",
+    "bulletList": "无序列表",
+    "numberedList": "有序列表",
+    "taskList": "任务列表"
+  },
+  "settings": {
+    "title": "设置",
+    "appearance": "外观",
+    "editor": "编辑器",
+    "shortcuts": "快捷键",
+    "about": "关于",
+    "theme": "主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随系统",
+    "contentTheme": "内容主题",
+    "fontSize": "字号",
+    "fontFamily": "字体",
+    "autoSave": "自动保存",
+    "autoSaveInterval": "自动保存间隔（秒）",
+    "spellCheck": "拼写检查",
+    "wordWrap": "自动换行",
+    "showLineNumber": "显示行号",
+    "language": "语言"
+  },
+  "statusBar": {
+    "line": "行",
+    "column": "列",
+    "words": "字",
+    "characters": "字符",
+    "selection": "已选择",
+    "encoding": "UTF-8",
+    "lineEnding": "LF"
+  },
+  "search": {
+    "find": "查找",
+    "replace": "替换",
+    "caseSensitive": "区分大小写",
+    "wholeWord": "全词匹配",
+    "regex": "正则表达式",
+    "noResults": "无结果",
+    "matches": "个匹配"
+  },
+  "outline": {
+    "title": "大纲"
+  },
+  "fileExplorer": {
+    "title": "文件",
+    "newFile": "新建文件",
+    "newFolder": "新建文件夹",
+    "rename": "重命名",
+    "delete": "删除",
+    "revealInExplorer": "在资源管理器中显示"
+  },
+  "commands": {
+    "palette": "命令面板",
+    "quickOpen": "快速打开",
+    "searchPlaceholder": "输入命令或搜索..."
+  },
+  "dialogs": {
+    "unsavedChanges": "未保存的更改",
+    "unsavedChangesMessage": "关闭前是否保存更改？",
+    "save": "保存",
+    "dontSave": "不保存",
+    "cancel": "取消",
+    "ok": "确定"
+  },
+  "errors": {
+    "fileNotFound": "文件未找到",
+    "failedToOpen": "打开文件失败",
+    "failedToSave": "保存文件失败",
+    "invalidMarkdown": "无效的 Markdown"
+  }
+}

@@ -1,0 +1,51 @@
+/* Light theme variables */
+:root {
+  --color-primary: #1a1a1a;
+  --color-secondary: #4a4a4a;
+  --color-accent: #0d7377;
+  --color-background: #fafafa;
+  --color-foreground: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  
+  --editor-bg: #ffffff;
+  --editor-text: #1a1a1a;
+  --editor-selection: #b4d5fe;
+  --editor-cursor: #000000;
+}
+
+/* Sidebar */
+.sidebar-light {
+  background: #f8f8f8;
+  border-right: 1px solid #e5e7eb;
+}
+
+/* Tab bar */
+.tab-bar-light {
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-item-light {
+  background: transparent;
+  color: #6b7280;
+}
+
+.tab-item-light.active {
+  background: #ffffff;
+  color: #1a1a1a;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Status bar */
+.status-bar-light {
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+/* Title bar */
+.title-bar-light {
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+}

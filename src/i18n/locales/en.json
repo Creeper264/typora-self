@@ -1,0 +1,141 @@
+{
+  "app": {
+    "name": "Typora Self",
+    "untitled": "Untitled"
+  },
+  "menu": {
+    "file": "File",
+    "edit": "Edit",
+    "view": "View",
+    "insert": "Insert",
+    "format": "Format",
+    "help": "Help"
+  },
+  "file": {
+    "new": "New",
+    "open": "Open...",
+    "save": "Save",
+    "saveAs": "Save As...",
+    "export": "Export",
+    "exportHtml": "Export as HTML",
+    "exportPdf": "Export as PDF",
+    "recentFiles": "Recent Files",
+    "clearRecent": "Clear Recent",
+    "close": "Close",
+    "closeOthers": "Close Others",
+    "closeAll": "Close All"
+  },
+  "edit": {
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "selectAll": "Select All",
+    "find": "Find",
+    "replace": "Replace",
+    "findReplace": "Find and Replace"
+  },
+  "view": {
+    "toggleSidebar": "Toggle Sidebar",
+    "toggleOutline": "Toggle Outline",
+    "toggleStatusBar": "Toggle Status Bar",
+    "toggleSourceMode": "Toggle Source Mode",
+    "focusMode": "Focus Mode",
+    "typewriterMode": "Typewriter Mode"
+  },
+  "insert": {
+    "image": "Image",
+    "link": "Link",
+    "table": "Table",
+    "codeBlock": "Code Block",
+    "mathBlock": "Math Block",
+    "horizontalRule": "Horizontal Rule"
+  },
+  "format": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "strikethrough": "Strikethrough",
+    "inlineCode": "Inline Code",
+    "heading": "Heading",
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "heading3": "Heading 3",
+    "heading4": "Heading 4",
+    "heading5": "Heading 5",
+    "heading6": "Heading 6",
+    "paragraph": "Paragraph",
+    "quote": "Quote",
+    "bulletList": "Bullet List",
+    "numberedList": "Numbered List",
+    "taskList": "Task List"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "editor": "Editor",
+    "shortcuts": "Shortcuts",
+    "about": "About",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "contentTheme": "Content Theme",
+    "fontSize": "Font Size",
+    "fontFamily": "Font Family",
+    "autoSave": "Auto Save",
+    "autoSaveInterval": "Auto Save Interval (seconds)",
+    "spellCheck": "Spell Check",
+    "wordWrap": "Word Wrap",
+    "showLineNumber": "Show Line Numbers",
+    "language": "Language"
+  },
+  "statusBar": {
+    "line": "Ln",
+    "column": "Col",
+    "words": "Words",
+    "characters": "Chars",
+    "selection": "Selection",
+    "encoding": "UTF-8",
+    "lineEnding": "LF"
+  },
+  "search": {
+    "find": "Find",
+    "replace": "Replace",
+    "caseSensitive": "Case Sensitive",
+    "wholeWord": "Whole Word",
+    "regex": "Regex",
+    "noResults": "No results",
+    "matches": "matches"
+  },
+  "outline": {
+    "title": "Outline"
+  },
+  "fileExplorer": {
+    "title": "Files",
+    "newFile": "New File",
+    "newFolder": "New Folder",
+    "rename": "Rename",
+    "delete": "Delete",
+    "revealInExplorer": "Reveal in Explorer"
+  },
+  "commands": {
+    "palette": "Command Palette",
+    "quickOpen": "Quick Open",
+    "searchPlaceholder": "Type a command or search..."
+  },
+  "dialogs": {
+    "unsavedChanges": "Unsaved Changes",
+    "unsavedChangesMessage": "Do you want to save changes before closing?",
+    "save": "Save",
+    "dontSave": "Don't Save",
+    "cancel": "Cancel",
+    "ok": "OK"
+  },
+  "errors": {
+    "fileNotFound": "File not found",
+    "failedToOpen": "Failed to open file",
+    "failedToSave": "Failed to save file",
+    "invalidMarkdown": "Invalid Markdown"
+  }
+}
