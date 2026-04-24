@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCommandStore } from '../../stores/commandStore';
+import { useUIStore } from '../../stores/uiStore';
 
 // Fuzzy match for command search
 function fuzzyMatch(query: string, text: string): { matches: boolean; score: number } {
