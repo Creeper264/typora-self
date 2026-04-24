@@ -1,5 +1,7 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { open, save } from '@tauri-apps/plugin-dialog';
+import { readFile, writeFile } from '@tauri-apps/plugin-fs';
 import { MilkdownEditor } from './components/editor/MilkdownEditor';
 import { SourceModeEditor } from './components/editor/SourceModeEditor';
 import { TabBar } from './components/tabs/TabBar';
@@ -14,9 +16,17 @@ import { useSettingsStore } from './stores/settingsStore';
 import { useTheme } from './hooks/useTheme';
 import { useSearch } from './hooks/useSearch';
 import { countWords, countCharacters } from './lib/text-utils';
-import * as bridge from './lib/tauri-bridge';
 import type { MilkdownEditorRef } from './components/editor/MilkdownEditor';
 import type { SourceModeEditorRef } from './components/editor/SourceModeEditor';
+
+// Decode file path from URI (handles Windows paths)
+function decodePath(path: string): string {
+  try {
+    return decodeURIComponent(path.replace(/^file:\/\//, ''));
+  } catch {
+    return path;
+  }
+}
 
 export default function App() {
   const { t } = useTranslation();
@@ -77,17 +87,24 @@ export default function App() {
     [activeTab, updateTabContent, setCounts]
   );
 
-  // File operations
+  // File operations - using Tauri dialog and fs plugins directly
   const handleNewFile = useCallback(() => {
     openTab('', '# Untitled\n\nStart writing here...\n');
   }, [openTab]);
 
   const handleOpenFile = useCallback(async () => {
     try {
-      const path = await bridge.openFilePicker();
-      if (path) {
-        const content = await bridge.readFile(path);
-        openTab(path, content);
+      const selected = await open({
+        multiple: false,
+        filters: [{ name: 'Markdown', extensions: ['md', 'markdown', 'txt'] }],
+      });
+
+      if (selected) {
+        const path = selected as string;
+        const decodedPath = decodePath(path);
+        const content = await readFile(decodedPath);
+        const text = new TextDecoder('utf-8').decode(content);
+        openTab(decodedPath, text);
       }
     } catch (error) {
       console.error('Failed to open file:', error);
@@ -99,10 +116,17 @@ export default function App() {
 
     if (!activeTab.filePath) {
       try {
-        const path = await bridge.saveFilePicker(activeTab.fileName || 'untitled.md');
-        if (path) {
-          await bridge.writeFile(path, activeTab.content);
-          useFileStore.getState().updateTabFilePath(activeTab.id, path);
+        const selected = await save({
+          defaultPath: 'untitled.md',
+          filters: [{ name: 'Markdown', extensions: ['md'] }],
+        });
+
+        if (selected) {
+          const path = selected as string;
+          const decodedPath = decodePath(path);
+          const content = new TextEncoder().encode(activeTab.content);
+          await writeFile(decodedPath, content);
+          useFileStore.getState().updateTabFilePath(activeTab.id, decodedPath);
           useFileStore.getState().markTabClean(activeTab.id);
           setDirty(false);
         }
@@ -111,7 +135,8 @@ export default function App() {
       }
     } else {
       try {
-        await bridge.writeFile(activeTab.filePath, activeTab.content);
+        const content = new TextEncoder().encode(activeTab.content);
+        await writeFile(activeTab.filePath, content);
         useFileStore.getState().markTabClean(activeTab.id);
         setDirty(false);
       } catch (error) {
@@ -121,8 +146,8 @@ export default function App() {
   }, [activeTab, setDirty]);
 
   // Keyboard shortcuts
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       const isCtrl = e.ctrlKey || e.metaKey;
 
       if (isCtrl && e.key === 'n') {
@@ -151,25 +176,27 @@ export default function App() {
           hideAllOverlays();
         }
       }
-    },
-    [
-      handleNewFile,
-      handleOpenFile,
-      handleSaveFile,
-      toggleMode,
-      toggleFindReplace,
-      toggleQuickOpen,
-      isFocusMode,
-      showFindReplace,
-      showQuickOpen,
-      hideAllOverlays,
-    ]
-  );
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    handleNewFile,
+    handleOpenFile,
+    handleSaveFile,
+    toggleMode,
+    toggleFindReplace,
+    toggleQuickOpen,
+    isFocusMode,
+    showFindReplace,
+    showQuickOpen,
+    hideAllOverlays,
+  ]);
 
   // Welcome screen when no tabs are open
   if (!activeTab) {
     return (
-      <div className="h-screen w-screen flex flex-col" onKeyDown={handleKeyDown as unknown as React.KeyboardEventHandler}>
+      <div className="h-screen w-screen flex flex-col">
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center space-y-6">
             <h1 className="text-3xl font-bold text-[var(--color-foreground)]">
@@ -206,7 +233,6 @@ export default function App() {
       className={`h-screen w-screen flex flex-col ${isDark ? 'dark' : ''} ${
         isFocusMode ? 'focus-mode' : ''
       }`}
-      onKeyDown={handleKeyDown as unknown as React.KeyboardEventHandler}
     >
       {/* Tab bar */}
       <TabBar />
@@ -251,12 +277,14 @@ export default function App() {
           >
             {editorMode === 'wysiwyg' ? (
               <MilkdownEditor
+                key={activeTab.id}
                 ref={milkdownRef}
                 value={currentContent}
                 onChange={handleContentChange}
               />
             ) : (
               <SourceModeEditor
+                key={activeTab.id}
                 ref={sourceRef}
                 value={currentContent}
                 onChange={handleContentChange}

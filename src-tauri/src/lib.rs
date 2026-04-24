@@ -13,7 +13,9 @@ use services::{add_recent_file, get_recent_files, clear_recent_files, RecentFile
 pub fn run() {
     tauri::Builder::default()
         // Plugins
-        .plugin(tauri_plugin_log::Builder::default().build())
+        .plugin(tauri_plugin_log::Builder::default()
+            .level(log::LevelFilter::Info)
+            .build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_store::Builder::default().build())
@@ -58,19 +60,6 @@ pub fn run() {
             clear_recent_files,
         ])
         .manage(RecentFilesState::new())
-        .setup(|app| {
-            // Log in development mode
-            #[cfg(debug_assertions)]
-            {
-                let handle = app.handle();
-                handle.plugin(
-                    tauri_plugin_log::Builder::default()
-                        .level(log::LevelFilter::Info)
-                        .build(),
-                )?;
-            }
-            Ok(())
-        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

@@ -24,24 +24,35 @@ export interface MilkdownEditorRef {
   focus: () => void;
 }
 
-function EditorContent({
-  initialValue,
-  onChangeRef,
-  getterRef,
+// Inner component that uses useEditor - must be inside MilkdownProvider
+function MilkdownEditorInner({
+  value,
+  onChange,
+  editorRef,
+  isExternalUpdate,
 }: {
-  initialValue: string;
-  onChangeRef: React.MutableRefObject<((markdown: string) => void) | undefined>;
-  getterRef: React.MutableRefObject<(() => Editor | undefined) | null>;
+  value: string;
+  onChange?: (markdown: string) => void;
+  editorRef: React.MutableRefObject<Editor | null>;
+  isExternalUpdate: React.MutableRefObject<boolean>;
 }) {
-  const { get } = useEditor(
+  const onChangeRef = useRef(onChange);
+  
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
+
+  const { get, loading } = useEditor(
     (root) => {
-      return Editor.make()
+      const editor = Editor.make()
         .config((ctx) => {
           ctx.set(rootCtx, root);
-          ctx.set(defaultValueCtx, initialValue);
+          ctx.set(defaultValueCtx, value);
 
           ctx.get(listenerCtx).markdownUpdated((_, markdown) => {
-            onChangeRef.current?.(markdown);
+            if (!isExternalUpdate.current) {
+              onChangeRef.current?.(markdown);
+            }
           });
         })
         .use(commonmark)
@@ -49,39 +60,83 @@ function EditorContent({
         .use(history)
         .use(clipboard)
         .use(listener);
+      
+      return editor;
     },
-    [] // Empty deps - editor created once
+    [] // Only create once
   );
 
-  getterRef.current = get;
+  // Store editor reference when loaded
+  useEffect(() => {
+    if (!loading) {
+      const editor = get();
+      if (editor) {
+        editorRef.current = editor;
+      }
+    }
+  }, [loading, get]);
+
+  // Handle external value changes
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor || loading) return;
+    
+    try {
+      const currentMarkdown = getMarkdownUtil()(editor.ctx);
+      if (currentMarkdown === value) return;
+    } catch {
+      // proceed
+    }
+
+    isExternalUpdate.current = true;
+    try {
+      const ctx = editor.ctx;
+      const view = ctx.get(editorViewCtx);
+      const parser = ctx.get(parserCtx);
+      const doc = parser(value);
+      if (doc) {
+        const state = view.state;
+        view.dispatch(
+          state.tr.replaceWith(0, state.doc.content.size, doc.content)
+        );
+      }
+    } catch (e) {
+      console.error('Failed to update content:', e);
+    } finally {
+      setTimeout(() => {
+        isExternalUpdate.current = false;
+      }, 50);
+    }
+  }, [value, loading]);
+
+  if (loading) {
+    return <div className="p-4 text-[var(--color-muted)]">Loading editor...</div>;
+  }
 
   return <Milkdown />;
 }
 
 export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>(
   ({ value, onChange, onFocus, onBlur, className }, ref) => {
-    const getterRef = useRef<(() => Editor | undefined) | null>(null);
-    const onChangeRef = useRef(onChange);
-    onChangeRef.current = onChange;
+    const editorRef = useRef<Editor | null>(null);
+    const isExternalUpdate = useRef(false);
 
-    // Track internal content to detect external changes
-    const internalContentRef = useRef<string>(value);
-    const isSettingContent = useRef(false);
-
+    // Expose methods
     useImperativeHandle(ref, () => ({
       getMarkdown: () => {
-        const editor = getterRef.current?.();
-        if (!editor) return '';
+        const editor = editorRef.current;
+        if (!editor) return value;
         try {
           return getMarkdownUtil()(editor.ctx);
         } catch {
-          return '';
+          return value;
         }
       },
       setMarkdown: (markdown: string) => {
-        const editor = getterRef.current?.();
+        const editor = editorRef.current;
         if (!editor) return;
-        isSettingContent.current = true;
+        
+        isExternalUpdate.current = true;
         try {
           const ctx = editor.ctx;
           const view = ctx.get(editorViewCtx);
@@ -93,15 +148,16 @@ export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>
               state.tr.replaceWith(0, state.doc.content.size, doc.content)
             );
           }
-          internalContentRef.current = markdown;
         } catch (e) {
           console.error('Failed to set markdown:', e);
         } finally {
-          isSettingContent.current = false;
+          setTimeout(() => {
+            isExternalUpdate.current = false;
+          }, 50);
         }
       },
       focus: () => {
-        const editor = getterRef.current?.();
+        const editor = editorRef.current;
         if (!editor) return;
         try {
           const view = editor.ctx.get(editorViewCtx);
@@ -112,33 +168,6 @@ export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>
       },
     }));
 
-    // Handle external value changes (e.g., tab switch)
-    useEffect(() => {
-      if (value === internalContentRef.current || isSettingContent.current) return;
-
-      const editor = getterRef.current?.();
-      if (!editor) return;
-
-      isSettingContent.current = true;
-      try {
-        const ctx = editor.ctx;
-        const view = ctx.get(editorViewCtx);
-        const parser = ctx.get(parserCtx);
-        const doc = parser(value);
-        if (doc) {
-          const state = view.state;
-          view.dispatch(
-            state.tr.replaceWith(0, state.doc.content.size, doc.content)
-          );
-        }
-        internalContentRef.current = value;
-      } catch (e) {
-        console.error('Failed to update markdown from external change:', e);
-      } finally {
-        isSettingContent.current = false;
-      }
-    }, [value]);
-
     return (
       <div
         className={`milkdown-editor ${className || ''}`}
@@ -146,10 +175,11 @@ export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>
         onBlur={onBlur}
       >
         <MilkdownProvider>
-          <EditorContent
-            initialValue={value}
-            onChangeRef={onChangeRef}
-            getterRef={getterRef}
+          <MilkdownEditorInner
+            value={value}
+            onChange={onChange}
+            editorRef={editorRef}
+            isExternalUpdate={isExternalUpdate}
           />
         </MilkdownProvider>
       </div>

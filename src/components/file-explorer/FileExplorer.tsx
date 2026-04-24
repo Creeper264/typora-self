@@ -136,7 +136,12 @@ export function FileExplorer() {
   const loadDirectory = useCallback(async (path: string) => {
     try {
       const entries = await bridge.listDirectory(path);
-      setTree(entries.map(sortNode));
+      setTree(entries.map((e) => sortNode({
+        name: e.name,
+        path: e.path,
+        isDirectory: e.is_directory,
+        isFile: e.is_file,
+      })));
     } catch (error) {
       console.error('Failed to load directory:', error);
     }
@@ -154,7 +159,12 @@ export function FileExplorer() {
         setRootPath(path);
         saveWorkspace(path);
         const entries = await bridge.listDirectory(path);
-        setTree(entries.map(sortNode));
+        setTree(entries.map((e) => sortNode({
+          name: e.name,
+          path: e.path,
+          isDirectory: e.is_directory,
+          isFile: e.is_file,
+        })));
         setExpandedPaths(new Set());
       }
     } catch (error) {
@@ -171,7 +181,12 @@ export function FileExplorer() {
       if (!node.children) {
         try {
           const entries = await bridge.listDirectory(node.path);
-          node.children = entries.map(sortNode);
+          node.children = entries.map((e) => sortNode({
+            name: e.name,
+            path: e.path,
+            isDirectory: e.is_directory,
+            isFile: e.is_file,
+          }));
         } catch (error) {
           console.error('Failed to load directory:', error);
         }

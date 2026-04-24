@@ -115,8 +115,8 @@ export async function saveHtmlFile(html: string, path: string): Promise<void> {
 export interface DirEntry {
   name: string;
   path: string;
-  isDirectory: boolean;
-  isFile: boolean;
+  is_directory: boolean;
+  is_file: boolean;
 }
 
 export interface BackupInfo {
@@ -126,8 +126,8 @@ export interface BackupInfo {
   size: number;
 }
 
-interface RecentFile {
+export interface RecentFile {
   path: string;
   name: string;
-  lastOpenedAt: number;
+  last_opened_at: number;
 }
