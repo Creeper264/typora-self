@@ -11,6 +11,7 @@ interface FileStore {
   closeTab: (id: string) => void;
   switchTab: (id: string) => void;
   updateTabContent: (id: string, content: string) => void;
+  updateTabFilePath: (id: string, filePath: string) => void;
   markTabClean: (id: string) => void;
   closeOtherTabs: (id: string) => void;
   closeAllTabs: () => void;
@@ -79,6 +80,16 @@ export const useFileStore = create<FileStore>((set, get) => ({
       openTabs: state.openTabs.map((tab) =>
         tab.id === id
           ? { ...tab, content, isDirty: true, lastModifiedAt: Date.now() }
+          : tab
+      ),
+    }));
+  },
+
+  updateTabFilePath: (id, filePath) => {
+    set((state) => ({
+      openTabs: state.openTabs.map((tab) =>
+        tab.id === id
+          ? { ...tab, filePath, fileName: filePath.split(/[\\/]/).pop() || 'Untitled' }
           : tab
       ),
     }));

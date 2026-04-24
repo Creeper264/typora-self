@@ -51,7 +51,6 @@ export default function App() {
   const handleContentChange = useCallback((content: string) => {
     if (activeTab) {
       updateTabContent(activeTab.id, content);
-      setDirty(content !== '');
 
       // Update counts
       const words = countWords(content);
@@ -62,7 +61,7 @@ export default function App() {
       const newHeadings = extractHeadings(content);
       setHeadings(newHeadings);
     }
-  }, [activeTab, updateTabContent, setDirty, setCounts]);
+  }, [activeTab, updateTabContent, setCounts]);
 
   // File operations
   const handleNewFile = useCallback(() => {
@@ -82,11 +81,16 @@ export default function App() {
   }, [openTab]);
 
   const handleSaveFile = useCallback(async () => {
-    if (!activeTab?.filePath) {
+    if (!activeTab) return;
+
+    if (!activeTab.filePath) {
       try {
-        const path = await bridge.saveFilePicker(activeTab?.fileName || 'untitled.md');
+        const path = await bridge.saveFilePicker(activeTab.fileName || 'untitled.md');
         if (path) {
-          await bridge.writeFile(path, activeTab?.content || '');
+          await bridge.writeFile(path, activeTab.content);
+          useFileStore.getState().updateTabFilePath(activeTab.id, path);
+          useFileStore.getState().markTabClean(activeTab.id);
+          setDirty(false);
         }
       } catch (error) {
         console.error('Failed to save file:', error);

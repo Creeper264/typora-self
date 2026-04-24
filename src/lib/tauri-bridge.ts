@@ -17,6 +17,27 @@ export async function deleteFile(path: string): Promise<void> {
   return invoke('delete_file', { path });
 }
 
+// File management
+export async function createNewFile(path: string): Promise<string> {
+  return invoke<string>('create_new_file', { path });
+}
+
+export async function createNewFolder(path: string): Promise<string> {
+  return invoke<string>('create_new_folder', { path });
+}
+
+export async function renamePath(oldPath: string, newPath: string): Promise<string> {
+  return invoke<string>('rename_path', { oldPath, newPath });
+}
+
+export async function deletePath(path: string): Promise<void> {
+  return invoke('delete_path', { path });
+}
+
+export async function revealInExplorer(path: string): Promise<void> {
+  return invoke('reveal_in_explorer', { path });
+}
+
 export async function listDirectory(path: string): Promise<DirEntry[]> {
   return invoke<DirEntry[]>('list_directory', { path });
 }
@@ -54,6 +75,18 @@ export async function listBackups(filePath: string): Promise<BackupInfo[]> {
 
 export async function restoreBackup(backupId: string): Promise<string> {
   return invoke<string>('restore_backup', { backupId });
+}
+
+export async function listAllBackups(): Promise<BackupInfo[]> {
+  return invoke<BackupInfo[]>('list_all_backups');
+}
+
+export async function deleteBackup(backupId: string): Promise<void> {
+  return invoke('delete_backup', { backupId });
+}
+
+export async function hasUnsavedBackups(): Promise<boolean> {
+  return invoke<boolean>('has_unsaved_backups');
 }
 
 // Recent files

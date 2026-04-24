@@ -28,20 +28,30 @@ pub fn read_file(path: String) -> Result<String, String> {
     fs::read_to_string(&path).map_err(|e| e.to_string())
 }
 
-/// Write content to file (atomic write)
+/// Write content to file (atomic write with cross-device fallback)
 #[tauri::command]
 pub fn write_file(path: String, content: String) -> Result<(), String> {
     let temp_path = format!("{}.tmp", path);
     
     // Write to temp file first
-    fs::write(&temp_path, &content).map_err(|e| e.to_string())?;
-    
-    // Rename temp to target (atomic on most filesystems)
-    fs::rename(&temp_path, &path).map_err(|e| {
-        // Clean up temp file on failure
+    fs::write(&temp_path, &content).map_err(|e| {
         let _ = fs::remove_file(&temp_path);
-        e.to_string()
-    })
+        format!("Failed to write temp file: {}", e)
+    })?;
+    
+    // Try atomic rename first (works on same filesystem)
+    if let Err(e) = fs::rename(&temp_path, &path) {
+        // Cross-device rename fallback: copy content then delete temp
+        fs::copy(&temp_path, &path).map_err(|copy_err| {
+            let _ = fs::remove_file(&temp_path);
+            format!("Failed to copy file (rename failed: {}, copy failed: {})", e, copy_err)
+        })?;
+        
+        // Remove temp file after successful copy
+        let _ = fs::remove_file(&temp_path);
+    }
+    
+    Ok(())
 }
 
 /// Check if file exists
@@ -144,4 +154,91 @@ pub fn get_backups_dir() -> Result<String, String> {
             backups_dir.to_string_lossy().to_string()
         })
         .ok_or_else(|| "Could not determine backups directory".to_string())
+}
+
+/// Create a new empty file
+#[tauri::command]
+pub fn create_new_file(path: String) -> Result<String, String> {
+    let p = Path::new(&path);
+    if p.exists() {
+        return Err(format!("File already exists: {}", path));
+    }
+    fs::write(&p, "").map_err(|e| e.to_string())?;
+    Ok(p.to_string_lossy().to_string())
+}
+
+/// Create a new directory
+#[tauri::command]
+pub fn create_new_folder(path: String) -> Result<String, String> {
+    let p = Path::new(&path);
+    if p.exists() {
+        return Err(format!("Directory already exists: {}", path));
+    }
+    fs::create_dir(&p).map_err(|e| e.to_string())?;
+    Ok(p.to_string_lossy().to_string())
+}
+
+/// Rename a file or directory
+#[tauri::command]
+pub fn rename_path(old_path: String, new_path: String) -> Result<String, String> {
+    let old = Path::new(&old_path);
+    let new = Path::new(&new_path);
+    if !old.exists() {
+        return Err(format!("Path does not exist: {}", old_path));
+    }
+    if new.exists() {
+        return Err(format!("Target already exists: {}", new_path));
+    }
+    fs::rename(old, new).map_err(|e| e.to_string())?;
+    Ok(new_path)
+}
+
+/// Delete a file or directory (recursively)
+#[tauri::command]
+pub fn delete_path(path: String) -> Result<(), String> {
+    let p = Path::new(&path);
+    if !p.exists() {
+        return Err(format!("Path does not exist: {}", path));
+    }
+    if p.is_dir() {
+        fs::remove_dir_all(p).map_err(|e| e.to_string())
+    } else {
+        fs::remove_file(p).map_err(|e| e.to_string())
+    }
+}
+
+/// Reveal a path in the system file explorer
+#[tauri::command]
+pub fn reveal_in_explorer(path: String) -> Result<(), String> {
+    let p = Path::new(&path);
+    if !p.exists() {
+        return Err(format!("Path does not exist: {}", path));
+    }
+    
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("explorer")
+            .args(["/select,", &path])
+            .spawn()
+            .map_err(|e| format!("Failed to open explorer: {}", e))?;
+    }
+    
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .args(["-R", &path])
+            .spawn()
+            .map_err(|e| format!("Failed to open finder: {}", e))?;
+    }
+    
+    #[cfg(target_os = "linux")]
+    {
+        let parent = p.parent().map(|p| p.to_string_lossy().to_string()).unwrap_or(path.clone());
+        std::process::Command::new("xdg-open")
+            .arg(&parent)
+            .spawn()
+            .map_err(|e| format!("Failed to open file manager: {}", e))?;
+    }
+    
+    Ok(())
 }

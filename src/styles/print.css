@@ -1,0 +1,224 @@
+/* Print styles for PDF export via window.print() */
+
+@media print {
+  /* Reset page */
+  @page {
+    margin: 2cm 2.5cm;
+    size: A4;
+  }
+
+  /* First page header */
+  @page :first {
+    margin-top: 3cm;
+  }
+
+  /* Hide non-content elements */
+  .sidebar,
+  .tab-bar,
+  .status-bar,
+  .title-bar,
+  .toolbar,
+  .outline-panel,
+  .find-replace-bar,
+  nav,
+  aside,
+  header:not(.print-header),
+  footer:not(.print-footer) {
+    display: none !important;
+  }
+
+  /* Make editor take full width */
+  .milkdown-editor {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: white !important;
+    color: #000 !important;
+    font-size: 12pt !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Headings */
+  .milkdown-editor h1 {
+    font-size: 20pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    border-bottom: 1px solid #ccc !important;
+    color: #000 !important;
+  }
+
+  .milkdown-editor h2 {
+    font-size: 16pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    border-bottom: 1px solid #ddd !important;
+    color: #000 !important;
+  }
+
+  .milkdown-editor h3 {
+    font-size: 14pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    color: #000 !important;
+  }
+
+  .milkdown-editor h4,
+  .milkdown-editor h5,
+  .milkdown-editor h6 {
+    font-size: 12pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    color: #333 !important;
+  }
+
+  /* Avoid page breaks inside these elements */
+  .milkdown-editor p,
+  .milkdown-editor blockquote,
+  .milkdown-editor pre,
+  .milkdown-editor table,
+  .milkdown-editor ul,
+  .milkdown-editor ol,
+  .milkdown-editor figure,
+  .milkdown-editor img {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Code blocks */
+  .milkdown-editor pre {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd !important;
+    font-size: 9pt !important;
+    line-height: 1.5 !important;
+    overflow: hidden !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+  }
+
+  .milkdown-editor code {
+    font-size: 9pt !important;
+    background: #f0f0f0 !important;
+  }
+
+  .milkdown-editor pre code {
+    background: transparent !important;
+  }
+
+  /* Blockquotes */
+  .milkdown-editor blockquote {
+    border-left: 3px solid #999 !important;
+    color: #333 !important;
+    font-style: italic !important;
+  }
+
+  /* Tables */
+  .milkdown-editor table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .milkdown-editor th,
+  .milkdown-editor td {
+    border: 1px solid #ccc !important;
+    padding: 6px 10px !important;
+    font-size: 10pt !important;
+  }
+
+  .milkdown-editor th {
+    background: #f0f0f0 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Images */
+  .milkdown-editor img {
+    max-width: 100% !important;
+    display: block !important;
+    margin: 0.5em auto !important;
+  }
+
+  /* Links - show URL in print */
+  .milkdown-editor a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  .milkdown-editor a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #666;
+  }
+
+  /* Internal/anchor links - don't show URL */
+  .milkdown-editor a[href^="#"]::after,
+  .milkdown-editor a[href^="javascript"]::after {
+    content: "" !important;
+  }
+
+  /* Horizontal rule */
+  .milkdown-editor hr {
+    border: none !important;
+    border-top: 1px solid #ccc !important;
+    margin: 1em 0 !important;
+  }
+
+  /* Math blocks */
+  .milkdown-editor .math-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Mermaid diagrams */
+  .milkdown-editor .mermaid-container,
+  .milkdown-editor svg {
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Task lists - printable checkboxes */
+  .milkdown-editor input[type="checkbox"] {
+    appearance: auto !important;
+    width: auto !important;
+    height: auto !important;
+    border: auto !important;
+  }
+
+  /* Remove dark mode in print */
+  .dark .milkdown-editor {
+    background: white !important;
+    color: #000 !important;
+  }
+
+  /* Ensure proper color for print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force content to flow normally */
+  .milkdown-editor .ProseMirror {
+    min-height: auto !important;
+  }
+
+  /* Remove box shadows and rounded corners for print */
+  .milkdown-editor * {
+    box-shadow: none !important;
+  }
+
+  /* Page break utility classes */
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: always !important;
+  }
+
+  .page-break-after {
+    page-break-after: always !important;
+    break-after: always !important;
+  }
+
+  .no-page-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}

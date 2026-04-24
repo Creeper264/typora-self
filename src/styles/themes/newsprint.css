@@ -1,0 +1,202 @@
+/* Newsprint content theme - Serif, print-like typography */
+
+.milkdown-editor.newsprint-theme {
+  --newsprint-text: #333333;
+  --newsprint-muted: #666666;
+  --newsprint-border: #cccccc;
+  --newsprint-bg: #faf9f7;
+  --newsprint-code-bg: #f5f4f2;
+  
+  font-family: 'EB Garamond', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  color: var(--newsprint-text);
+  background: var(--newsprint-bg);
+}
+
+/* Dark mode newsprint */
+.dark .milkdown-editor.newsprint-theme {
+  --newsprint-text: #e5e5e5;
+  --newsprint-muted: #a3a3a3;
+  --newsprint-border: #404040;
+  --newsprint-bg: #1a1a1a;
+  --newsprint-code-bg: #252526;
+}
+
+.milkdown-editor.newsprint-theme h1 {
+  font-family: 'Playfair Display', 'EB Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 2.5em;
+  border-bottom: 2px solid var(--newsprint-border);
+  padding-bottom: 0.3em;
+  margin-top: 1.5em;
+  letter-spacing: -0.02em;
+}
+
+.milkdown-editor.newsprint-theme h2 {
+  font-family: 'Playfair Display', 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.8em;
+  border-bottom: 1px solid var(--newsprint-border);
+  padding-bottom: 0.25em;
+  margin-top: 1.25em;
+  letter-spacing: -0.01em;
+}
+
+.milkdown-editor.newsprint-theme h3 {
+  font-weight: 600;
+  font-size: 1.4em;
+  margin-top: 1em;
+}
+
+.milkdown-editor.newsprint-theme h4,
+.milkdown-editor.newsprint-theme h5,
+.milkdown-editor.newsprint-theme h6 {
+  font-weight: 600;
+  font-size: 1.15em;
+  color: var(--newsprint-muted);
+}
+
+.milkdown-editor.newsprint-theme p {
+  line-height: 1.85;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.milkdown-editor.newsprint-theme a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.milkdown-editor.newsprint-theme a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.milkdown-editor.newsprint-theme strong {
+  font-weight: 700;
+}
+
+.milkdown-editor.newsprint-theme em {
+  font-style: italic;
+}
+
+.milkdown-editor.newsprint-theme code {
+  font-family: 'JetBrains Mono', 'Fira Code', Courier, monospace;
+  font-size: 0.88em;
+  background: var(--newsprint-code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  border: 1px solid var(--newsprint-border);
+}
+
+.milkdown-editor.newsprint-theme pre {
+  font-family: 'JetBrains Mono', 'Fira Code', Courier, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--newsprint-code-bg);
+  padding: 16px 20px;
+  border-radius: 4px;
+  border: 1px solid var(--newsprint-border);
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+.milkdown-editor.newsprint-theme pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.milkdown-editor.newsprint-theme blockquote {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  border-left: 3px solid var(--newsprint-border);
+  margin: 1.5em 0;
+  padding: 0.5em 1.5em;
+  color: var(--newsprint-muted);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.dark .milkdown-editor.newsprint-theme blockquote {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.milkdown-editor.newsprint-theme ul,
+.milkdown-editor.newsprint-theme ol {
+  padding-left: 1.8em;
+  margin: 1em 0;
+}
+
+.milkdown-editor.newsprint-theme li {
+  line-height: 1.75;
+  margin: 0.3em 0;
+}
+
+.milkdown-editor.newsprint-theme hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--newsprint-border) 20%,
+    var(--newsprint-border) 80%,
+    transparent
+  );
+  margin: 2.5em 0;
+}
+
+.milkdown-editor.newsprint-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+.milkdown-editor.newsprint-theme th,
+.milkdown-editor.newsprint-theme td {
+  border: 1px solid var(--newsprint-border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.milkdown-editor.newsprint-theme th {
+  font-weight: 700;
+  background: var(--newsprint-code-bg);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.milkdown-editor.newsprint-theme tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.dark .milkdown-editor.newsprint-theme tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.milkdown-editor.newsprint-theme img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5em auto;
+  border: 1px solid var(--newsprint-border);
+  padding: 8px;
+  background: white;
+}
+
+.dark .milkdown-editor.newsprint-theme img {
+  background: #2a2a2a;
+}
+
+/* Math blocks */
+.milkdown-editor.newsprint-theme .math-block {
+  font-size: 1.1em;
+  overflow-x: auto;
+  padding: 1em 0;
+  text-align: center;
+}
+
+/* Small caps for uppercase acronyms - optional enhancement */
+.milkdown-editor.newsprint-theme .small-caps {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}

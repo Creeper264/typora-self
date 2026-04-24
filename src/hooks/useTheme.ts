@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useSettingsStore } from '../stores/settingsStore';
+import type { ContentTheme } from '../types/settings';
+
+const CONTENT_THEME_CLASSES: ContentTheme[] = ['github', 'newsprint', 'pixyll'];
 
 export function useTheme() {
-  const { appTheme, contentTheme } = useSettingsStore();
+  const { appTheme, contentTheme, setAppTheme, setContentTheme } = useSettingsStore();
   const [isDark, setIsDark] = useState(false);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>('light');
 
@@ -25,7 +28,7 @@ export function useTheme() {
     setIsDark(effective === 'dark');
   }, [appTheme, systemTheme]);
 
-  // Apply theme class to document
+  // Apply app theme class to document
   useEffect(() => {
     if (isDark) {
       document.documentElement.classList.add('dark');
@@ -34,20 +37,64 @@ export function useTheme() {
     }
   }, [isDark]);
 
-  // Apply content theme class
+  // Apply content theme class to all editor instances
   useEffect(() => {
-    const editor = document.querySelector('.milkdown-editor');
-    if (editor) {
-      editor.classList.remove('github-theme', 'newsprint-theme', 'pixyll-theme');
-      editor.classList.add(`${contentTheme}-theme`);
-    }
+    const applyContentTheme = () => {
+      const editors = document.querySelectorAll('.milkdown-editor');
+      editors.forEach((editor) => {
+        CONTENT_THEME_CLASSES.forEach((t) => editor.classList.remove(`${t}-theme`));
+        editor.classList.add(`${contentTheme}-theme`);
+      });
+    };
+
+    applyContentTheme();
+
+    // Also observe DOM changes to apply theme to newly created editors
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node instanceof Element && node.classList?.contains('milkdown-editor')) {
+            CONTENT_THEME_CLASSES.forEach((t) => node.classList.remove(`${t}-theme`));
+            node.classList.add(`${contentTheme}-theme`);
+          }
+          // Check children too
+          if (node instanceof Element) {
+            const editors = node.querySelectorAll?.('.milkdown-editor');
+            editors?.forEach((editor) => {
+              CONTENT_THEME_CLASSES.forEach((t) => editor.classList.remove(`${t}-theme`));
+              editor.classList.add(`${contentTheme}-theme`);
+            });
+          }
+        }
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
   }, [contentTheme]);
+
+  const toggleAppTheme = useCallback(() => {
+    const order: Array<'light' | 'dark' | 'system'> = ['light', 'dark', 'system'];
+    const currentIdx = order.indexOf(appTheme);
+    setAppTheme(order[(currentIdx + 1) % order.length]);
+  }, [appTheme, setAppTheme]);
+
+  const cycleContentTheme = useCallback(() => {
+    const order: ContentTheme[] = ['github', 'newsprint', 'pixyll'];
+    const currentIdx = order.indexOf(contentTheme);
+    setContentTheme(order[(currentIdx + 1) % order.length]);
+  }, [contentTheme, setContentTheme]);
 
   return {
     isDark,
     systemTheme,
-    effectiveTheme: isDark ? 'dark' : 'light' as 'light' | 'dark',
+    effectiveTheme: (isDark ? 'dark' : 'light') as 'light' | 'dark',
     appTheme,
     contentTheme,
+    setAppTheme,
+    setContentTheme,
+    toggleAppTheme,
+    cycleContentTheme,
   };
 }

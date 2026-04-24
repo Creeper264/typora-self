@@ -1,8 +1,12 @@
 mod commands;
+mod services;
 mod utils;
 
 use commands::{read_file, write_file, file_exists, delete_file, list_directory, get_home_dir, get_documents_dir, get_app_data_dir, get_backups_dir};
 use commands::{open_file_picker, save_file_picker, open_folder_picker};
+use commands::{export_html, save_html_file};
+use commands::{create_new_file, create_new_folder, rename_path, delete_path, reveal_in_explorer};
+use services::{create_backup, list_backups, restore_backup, list_all_backups, delete_backup, has_unsaved_backups};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -31,6 +35,22 @@ pub fn run() {
             open_file_picker,
             save_file_picker,
             open_folder_picker,
+            // File management
+            create_new_file,
+            create_new_folder,
+            rename_path,
+            delete_path,
+            reveal_in_explorer,
+            // Export
+            export_html,
+            save_html_file,
+            // Backup service
+            create_backup,
+            list_backups,
+            restore_backup,
+            list_all_backups,
+            delete_backup,
+            has_unsaved_backups,
         ])
         .setup(|app| {
             // Log in development mode

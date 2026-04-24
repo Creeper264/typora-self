@@ -1,0 +1,205 @@
+/* Pixyll content theme - Clean, minimal typography */
+
+.milkdown-editor.pixyll-theme {
+  --pixyll-text: #2c2c2c;
+  --pixyll-muted: #7a7a7a;
+  --pixyll-border: #e8e8e8;
+  --pixyll-bg: #ffffff;
+  --pixyll-code-bg: #f8f8f8;
+  --pixyll-link: #4a90d9;
+  
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--pixyll-text);
+  background: var(--pixyll-bg);
+  font-weight: 300;
+  line-height: 1.9;
+}
+
+/* Dark mode pixyll */
+.dark .milkdown-editor.pixyll-theme {
+  --pixyll-text: #d4d4d4;
+  --pixyll-muted: #8a8a8a;
+  --pixyll-border: #333333;
+  --pixyll-bg: #1e1e1e;
+  --pixyll-code-bg: #2a2a2a;
+  --pixyll-link: #6cb4ee;
+}
+
+.milkdown-editor.pixyll-theme h1 {
+  font-weight: 700;
+  font-size: 2em;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.milkdown-editor.pixyll-theme h2 {
+  font-weight: 600;
+  font-size: 1.5em;
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.milkdown-editor.pixyll-theme h3 {
+  font-weight: 600;
+  font-size: 1.25em;
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+  line-height: 1.4;
+}
+
+.milkdown-editor.pixyll-theme h4 {
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 1.3em;
+  margin-bottom: 0.3em;
+}
+
+.milkdown-editor.pixyll-theme h5,
+.milkdown-editor.pixyll-theme h6 {
+  font-weight: 600;
+  font-size: 1em;
+  color: var(--pixyll-muted);
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
+}
+
+.milkdown-editor.pixyll-theme p {
+  margin-bottom: 1.2em;
+}
+
+.milkdown-editor.pixyll-theme a {
+  color: var(--pixyll-link);
+  text-decoration: none;
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.milkdown-editor.pixyll-theme a:hover {
+  border-bottom-color: var(--pixyll-link);
+}
+
+.milkdown-editor.pixyll-theme strong {
+  font-weight: 600;
+}
+
+.milkdown-editor.pixyll-theme em {
+  font-style: italic;
+}
+
+.milkdown-editor.pixyll-theme s {
+  text-decoration: line-through;
+  color: var(--pixyll-muted);
+}
+
+.milkdown-editor.pixyll-theme code {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--pixyll-code-bg);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  color: var(--pixyll-text);
+}
+
+.milkdown-editor.pixyll-theme pre {
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  background: var(--pixyll-code-bg);
+  padding: 20px 24px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border: 1px solid var(--pixyll-border);
+}
+
+.milkdown-editor.pixyll-theme pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.milkdown-editor.pixyll-theme blockquote {
+  border-left: 3px solid var(--pixyll-border);
+  color: var(--pixyll-muted);
+  margin: 1.5em 0;
+  padding: 0.5em 1.25em;
+  font-style: normal;
+  font-size: 0.97em;
+}
+
+.milkdown-editor.pixyll-theme blockquote p {
+  margin-bottom: 0.6em;
+}
+
+.milkdown-editor.pixyll-theme ul,
+.milkdown-editor.pixyll-theme ol {
+  padding-left: 1.8em;
+  margin: 1em 0;
+}
+
+.milkdown-editor.pixyll-theme li {
+  margin: 0.35em 0;
+}
+
+.milkdown-editor.pixyll-theme li p {
+  margin: 0.2em 0;
+}
+
+.milkdown-editor.pixyll-theme hr {
+  border: none;
+  height: 1px;
+  background: var(--pixyll-border);
+  margin: 2.5em 0;
+}
+
+.milkdown-editor.pixyll-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+.milkdown-editor.pixyll-theme th,
+.milkdown-editor.pixyll-theme td {
+  border-bottom: 1px solid var(--pixyll-border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.milkdown-editor.pixyll-theme th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--pixyll-border);
+}
+
+.milkdown-editor.pixyll-theme tr:hover {
+  background: var(--pixyll-code-bg);
+}
+
+.milkdown-editor.pixyll-theme img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.5em auto;
+  border-radius: 4px;
+}
+
+/* Math blocks */
+.milkdown-editor.pixyll-theme .math-block {
+  overflow-x: auto;
+  padding: 1em 0;
+  text-align: center;
+}
+
+.milkdown-editor.pixyll-theme .math-inline {
+  font-size: 1.05em;
+}
+
+/* Task list */
+.milkdown-editor.pixyll-theme input[type="checkbox"] {
+  margin-right: 0.5em;
+}
