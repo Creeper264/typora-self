@@ -90,6 +90,10 @@ export async function hasUnsavedBackups(): Promise<boolean> {
 }
 
 // Recent files
+export async function addRecentFile(path: string, name: string): Promise<void> {
+  return invoke('add_recent_file', { path, name });
+}
+
 export async function getRecentFiles(): Promise<RecentFile[]> {
   return invoke<RecentFile[]>('get_recent_files');
 }

@@ -7,6 +7,7 @@ use commands::{open_file_picker, save_file_picker, open_folder_picker};
 use commands::{export_html, save_html_file};
 use commands::{create_new_file, create_new_folder, rename_path, delete_path, reveal_in_explorer};
 use services::{create_backup, list_backups, restore_backup, list_all_backups, delete_backup, has_unsaved_backups};
+use services::{add_recent_file, get_recent_files, clear_recent_files, RecentFilesState};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -51,7 +52,12 @@ pub fn run() {
             list_all_backups,
             delete_backup,
             has_unsaved_backups,
+            // Recent files service
+            add_recent_file,
+            get_recent_files,
+            clear_recent_files,
         ])
+        .manage(RecentFilesState::new())
         .setup(|app| {
             // Log in development mode
             #[cfg(debug_assertions)]

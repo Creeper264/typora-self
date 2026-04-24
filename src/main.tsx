@@ -8,6 +8,9 @@ import './styles/editor.css';
 import './styles/themes/light.css';
 import './styles/themes/dark.css';
 import './styles/themes/github.css';
+import './styles/themes/newsprint.css';
+import './styles/themes/pixyll.css';
+import './styles/print.css';
 
 // Import i18n
 import './i18n';

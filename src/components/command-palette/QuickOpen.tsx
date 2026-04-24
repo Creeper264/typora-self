@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { File, Clock, FolderOpen, X } from 'lucide-react';
+import { File, Clock, X } from 'lucide-react';
 import { useFileStore } from '../../stores/fileStore';
 import { useUIStore } from '../../stores/uiStore';
 import * as bridge from '../../lib/tauri-bridge';
@@ -60,7 +60,6 @@ export function QuickOpen({ onClose, onOpenFile }: QuickOpenProps) {
   const listRef = useRef<HTMLDivElement>(null);
 
   const { openTabs, recentFiles } = useFileStore();
-  const showQuickOpen = useUIStore((s) => s.showQuickOpen);
 
   // Build items from tabs and recent files
   const tabItems: QuickOpenItem[] = useMemo(

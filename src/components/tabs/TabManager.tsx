@@ -1,17 +1,14 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { useFileStore } from '../stores/fileStore';
-import { useEditorStore } from '../stores/editorStore';
-import { MilkdownEditor, MilkdownEditorRef } from './editor/MilkdownEditor';
-import { SourceModeEditor, SourceModeEditorRef } from './editor/SourceModeEditor';
-import { useSettingsStore } from '../stores/settingsStore';
-import { useTheme } from '../hooks/useTheme';
+import { useFileStore } from '../../stores/fileStore';
+import { useEditorStore } from '../../stores/editorStore';
+import { MilkdownEditor, MilkdownEditorRef } from '../editor/MilkdownEditor';
+import { SourceModeEditor, SourceModeEditorRef } from '../editor/SourceModeEditor';
+import { useSettingsStore } from '../../stores/settingsStore';
+import { useTheme } from '../../hooks/useTheme';
 
 interface TabManagerProps {
   onContentChange: (content: string) => void;
 }
-
-// Store editor instances per tab
-const editorRefs = new Map<string, { milkdown: MilkdownEditorRef | null; source: SourceModeEditorRef | null }>();
 
 // Store serialized state per tab
 interface TabEditorState {
@@ -24,7 +21,7 @@ const tabStates = new Map<string, TabEditorState>();
 
 export function TabManager({ onContentChange }: TabManagerProps) {
   const activeTab = useFileStore((s) => s.getActiveTab());
-  const editorMode = useEditorStore((s) => s.mode);
+  const editorMode = useEditorStore((s: { mode: string }) => s.mode);
   const { isDark } = useTheme();
   const { showLineNumber } = useSettingsStore();
   
