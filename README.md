@@ -4,7 +4,7 @@
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)
 
 ---
 
@@ -40,8 +40,10 @@
 
 Download the latest installer from [Releases](https://github.com/Creeper264/typora-self/releases):
 
-- **Windows**: `Typora Self_0.1.0_x64-setup.exe` (NSIS installer)
-- **Windows**: `Typora Self_0.1.0_x64_en-US.msi` (MSI installer)
+- **Windows x64**: `Typora Self_0.1.0_x64-setup.exe` (NSIS installer, 4.1 MB)
+- **Windows x64**: `Typora Self_0.1.0_x64_en-US.msi` (MSI installer, 5.0 MB)
+
+> macOS and Linux are not yet supported. Contributions welcome.
 
 ### Requirements (for building from source)
 

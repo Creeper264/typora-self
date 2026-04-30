@@ -39,7 +39,7 @@
     "publisher": "Typora Self",
     "copyright": "Copyright 2024-2026 Typora Self Contributors. MIT licensed.",
     "category": "Productivity",
-    "shortDescription": "A Typora-like Markdown desktop editor",
+    "shortDescription": "A Typora-like Markdown desktop editor (Windows)",
     "longDescription": "Typora Self is a sleek Markdown desktop editor featuring WYSIWYG editing powered by Milkdown, source mode with CodeMirror, file management with multi-tab support, outline navigation, find & replace, math rendering, Mermaid diagrams, syntax-highlighted code blocks, theme system, and HTML/PDF export.",
     "windows": {
       "nsis": {
