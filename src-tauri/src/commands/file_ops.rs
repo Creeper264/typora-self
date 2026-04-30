@@ -3,18 +3,6 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct FileMetadata {
-    pub name: String,
-    pub path: String,
-    pub size: u64,
-    pub modified_at: u64,
-    pub created_at: u64,
-    pub is_directory: bool,
-    pub is_file: bool,
-    pub extension: String,
-}
-
-#[derive(Debug, Serialize, Deserialize)]
 pub struct DirEntry {
     pub name: String,
     pub path: String,
@@ -64,32 +52,6 @@ pub fn file_exists(path: String) -> Result<bool, String> {
 #[tauri::command]
 pub fn delete_file(path: String) -> Result<(), String> {
     fs::remove_file(&path).map_err(|e| e.to_string())
-}
-
-/// Get file metadata
-#[tauri::command]
-pub fn get_file_metadata(path: String) -> Result<FileMetadata, String> {
-    let metadata = fs::metadata(&path).map_err(|e| e.to_string())?;
-    let p = Path::new(&path);
-    
-    Ok(FileMetadata {
-        name: p.file_name()
-            .map(|n| n.to_string_lossy().to_string())
-            .unwrap_or_default(),
-        path: path.clone(),
-        size: metadata.len(),
-        modified_at: metadata.modified()
-            .map(|t| t.duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs())
-            .unwrap_or(0),
-        created_at: metadata.created()
-            .map(|t| t.duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs())
-            .unwrap_or(0),
-        is_directory: metadata.is_dir(),
-        is_file: metadata.is_file(),
-        extension: p.extension()
-            .map(|e| e.to_string_lossy().to_string())
-            .unwrap_or_default(),
-    })
 }
 
 /// List directory contents

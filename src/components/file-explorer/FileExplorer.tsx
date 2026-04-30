@@ -147,6 +147,20 @@ export function FileExplorer() {
     }
   }, []);
 
+  useEffect(() => {
+    const handleWorkspaceChange = (event: Event) => {
+      const path = (event as CustomEvent<string>).detail;
+      if (!path) return;
+
+      setRootPath(path);
+      setExpandedPaths(new Set());
+      loadDirectory(path);
+    };
+
+    window.addEventListener('typora-self-workspace-change', handleWorkspaceChange);
+    return () => window.removeEventListener('typora-self-workspace-change', handleWorkspaceChange);
+  }, [loadDirectory]);
+
   const refreshTree = useCallback(async () => {
     if (!rootPath) return;
     await loadDirectory(rootPath);

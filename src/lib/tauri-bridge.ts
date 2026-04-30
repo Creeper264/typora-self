@@ -55,24 +55,7 @@ export async function openFolderPicker(): Promise<string | null> {
   return invoke<string | null>('open_folder_picker');
 }
 
-// App paths
-export async function getAppDataDir(): Promise<string> {
-  return invoke<string>('get_app_data_dir');
-}
-
-export async function getBackupsDir(): Promise<string> {
-  return invoke<string>('get_backups_dir');
-}
-
 // Backup
-export async function createBackup(filePath: string, content: string): Promise<string> {
-  return invoke<string>('create_backup', { filePath, content });
-}
-
-export async function listBackups(filePath: string): Promise<BackupInfo[]> {
-  return invoke<BackupInfo[]>('list_backups', { filePath });
-}
-
 export async function restoreBackup(backupId: string): Promise<string> {
   return invoke<string>('restore_backup', { backupId });
 }
@@ -89,24 +72,7 @@ export async function hasUnsavedBackups(): Promise<boolean> {
   return invoke<boolean>('has_unsaved_backups');
 }
 
-// Recent files
-export async function addRecentFile(path: string, name: string): Promise<void> {
-  return invoke('add_recent_file', { path, name });
-}
-
-export async function getRecentFiles(): Promise<RecentFile[]> {
-  return invoke<RecentFile[]>('get_recent_files');
-}
-
-export async function clearRecentFiles(): Promise<void> {
-  return invoke('clear_recent_files');
-}
-
 // Export
-export async function exportToHtml(content: string, theme: string): Promise<string> {
-  return invoke<string>('export_html', { content, theme });
-}
-
 export async function saveHtmlFile(html: string, path: string): Promise<void> {
   return invoke('save_html_file', { html, path });
 }
@@ -124,10 +90,4 @@ export interface BackupInfo {
   file_path: string;
   created_at: number;
   size: number;
-}
-
-export interface RecentFile {
-  path: string;
-  name: string;
-  last_opened_at: number;
 }

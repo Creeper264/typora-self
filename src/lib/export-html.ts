@@ -161,11 +161,11 @@ function markdownToBasicHtml(markdown: string): string {
   // Strikethrough
   html = html.replace(/~~(.+?)~~/g, '<del>$1</del>');
 
-  // Links
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
-
-  // Images
+  // Images (must come before links to avoid being consumed by link regex)
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+
+  // Links (use negative lookbehind to avoid matching image syntax)
+  html = html.replace(/(?<!!)\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 
   // Blockquotes
   html = html.replace(/^>\s+(.+)$/gm, '<blockquote><p>$1</p></blockquote>');

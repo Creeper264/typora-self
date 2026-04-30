@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { AlertTriangle, RefreshCw, Trash2, X } from 'lucide-react';
 import * as bridge from '../../lib/tauri-bridge';
 import type { BackupInfo } from '../../lib/tauri-bridge';
@@ -13,11 +13,7 @@ export function CrashRecoveryDialog({ onRecovered, onDismiss }: CrashRecoveryDia
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    loadBackups();
-  }, []);
-
-  const loadBackups = async () => {
+  const loadBackups = useCallback(async () => {
     try {
       const backupList = await bridge.listAllBackups();
       setBackups(backupList);
@@ -27,7 +23,11 @@ export function CrashRecoveryDialog({ onRecovered, onDismiss }: CrashRecoveryDia
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadBackups();
+  }, [loadBackups]);
 
   const handleRestore = async (backup: BackupInfo) => {
     try {
@@ -166,28 +166,4 @@ export function CrashRecoveryDialog({ onRecovered, onDismiss }: CrashRecoveryDia
       </div>
     </div>
   );
-}
-
-// Hook to check for backups on startup
-export function useCrashRecovery() {
-  const [showRecovery, setShowRecovery] = useState(false);
-  const [hasChecked, setHasChecked] = useState(false);
-
-  useEffect(() => {
-    const checkBackups = async () => {
-      try {
-        const hasBackups = await bridge.hasUnsavedBackups();
-        if (hasBackups) {
-          setShowRecovery(true);
-        }
-      } catch (e) {
-        console.error('Failed to check for backups:', e);
-      } finally {
-        setHasChecked(true);
-      }
-    };
-    checkBackups();
-  }, []);
-
-  return { showRecovery, hasChecked, dismissRecovery: () => setShowRecovery(false) };
 }

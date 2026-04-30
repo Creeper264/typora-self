@@ -2,6 +2,7 @@
 
 /* Editor container */
 .milkdown-editor {
+  position: relative;
   height: 100%;
   width: 100%;
   padding: 60px 80px;
@@ -12,6 +13,13 @@
   background: var(--editor-bg);
   overflow-y: auto;
   outline: none;
+}
+
+.milkdown-loading {
+  position: absolute;
+  inset: 60px 80px auto 80px;
+  color: var(--color-muted);
+  pointer-events: none;
 }
 
 .milkdown-editor .ProseMirror {
@@ -215,7 +223,7 @@
 }
 
 .milkdown-editor input[type="checkbox"]:checked::after {
-  content: '✓';
+  content: '\2713';
   color: white;
   font-size: 12px;
   position: absolute;

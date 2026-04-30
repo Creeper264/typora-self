@@ -211,22 +211,4 @@ export function FrontmatterBlock({ content, onChange, readOnly = false }: Frontm
   );
 }
 
-export function parseFrontmatter(markdown: string): { frontmatter: string; content: string } | null {
-  const match = markdown.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) {
-    return null;
-  }
-  return {
-    frontmatter: match[1],
-    content: match[2],
-  };
-}
-
-export function composeFrontmatter(frontmatter: string, content: string): string {
-  if (!frontmatter.trim()) {
-    return content;
-  }
-  return `---\n${frontmatter}\n---\n${content}`;
-}
-
 export default FrontmatterBlock;

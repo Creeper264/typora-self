@@ -6,12 +6,15 @@ const CONTENT_THEME_CLASSES: ContentTheme[] = ['github', 'newsprint', 'pixyll'];
 
 export function useTheme() {
   const { appTheme, contentTheme, setAppTheme, setContentTheme } = useSettingsStore();
-  const [isDark, setIsDark] = useState(false);
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>('light');
 
-  // Detect system theme
+  // Derive isDark from appTheme and systemTheme without extra state
+  const isDark = appTheme === 'system' ? systemTheme === 'dark' : appTheme === 'dark';
+
+  // Detect system theme (syncs with OS preference)
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing with external media query
     setSystemTheme(mediaQuery.matches ? 'dark' : 'light');
 
     const handler = (e: MediaQueryListEvent) => {
@@ -21,12 +24,6 @@ export function useTheme() {
     mediaQuery.addEventListener('change', handler);
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
-
-  // Compute effective theme
-  useEffect(() => {
-    const effective = appTheme === 'system' ? systemTheme : appTheme;
-    setIsDark(effective === 'dark');
-  }, [appTheme, systemTheme]);
 
   // Apply app theme class to document
   useEffect(() => {

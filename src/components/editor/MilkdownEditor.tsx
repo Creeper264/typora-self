@@ -7,8 +7,13 @@ import { history } from '@milkdown/kit/plugin/history';
 import { clipboard } from '@milkdown/kit/plugin/clipboard';
 import { listener, listenerCtx } from '@milkdown/kit/plugin/listener';
 import { getMarkdown as getMarkdownUtil } from '@milkdown/kit/utils';
+import { math } from '@milkdown/plugin-math';
+import { codeBlockComponent } from '@milkdown/components/code-block';
+import { imageBlockComponent } from '@milkdown/components/image-block';
+import { tableBlock } from '@milkdown/components/table-block';
 
 import '../../styles/editor.css';
+import 'katex/dist/katex.min.css';
 
 export interface MilkdownEditorProps {
   value: string;
@@ -24,7 +29,16 @@ export interface MilkdownEditorRef {
   focus: () => void;
 }
 
-// Inner component that uses useEditor - must be inside MilkdownProvider
+/**
+ * Inner component that initializes the Milkdown editor.
+ * Must be rendered inside <MilkdownProvider> because it calls useEditor().
+ *
+ * Rich content plugins integrated:
+ * - math: KaTeX rendering for $...$ and $$...$$
+ * - codeBlockComponent: Syntax-highlighted code blocks with language picker
+ * - imageBlockComponent: Image blocks with caption support
+ * - tableBlockComponent: Enhanced table editing
+ */
 function MilkdownEditorInner({
   value,
   onChange,
@@ -55,11 +69,21 @@ function MilkdownEditorInner({
             }
           });
         })
+        // Core presets
         .use(commonmark)
         .use(gfm)
+        // Plugins
         .use(history)
         .use(clipboard)
-        .use(listener);
+        .use(listener)
+        // Rich content: math formulas ($...$ and $$...$$)
+        .use(math)
+        // Rich content: code blocks with language picker & copy button
+        .use(codeBlockComponent)
+        // Rich content: image blocks with caption
+        .use(imageBlockComponent)
+        // Rich content: enhanced table editing
+        .use(tableBlock);
       
       return editor;
     },
@@ -76,7 +100,7 @@ function MilkdownEditorInner({
     }
   }, [loading, get]);
 
-  // Handle external value changes
+  // Handle external value changes (e.g., when switching tabs)
   useEffect(() => {
     const editor = editorRef.current;
     if (!editor || loading) return;
@@ -85,7 +109,7 @@ function MilkdownEditorInner({
       const currentMarkdown = getMarkdownUtil()(editor.ctx);
       if (currentMarkdown === value) return;
     } catch {
-      // proceed
+      // Editor not ready yet, proceed with update
     }
 
     isExternalUpdate.current = true;
@@ -109,19 +133,32 @@ function MilkdownEditorInner({
     }
   }, [value, loading]);
 
-  if (loading) {
-    return <div className="p-4 text-[var(--color-muted)]">Loading editor...</div>;
-  }
-
-  return <Milkdown />;
+  return (
+    <>
+      <Milkdown />
+      {loading && <div className="milkdown-loading">Loading editor...</div>}
+    </>
+  );
 }
 
+/**
+ * MilkdownEditor - WYSIWYG Markdown editor component.
+ *
+ * Wraps Milkdown/ProseMirror with React and exposes imperative methods
+ * via ref: getMarkdown(), setMarkdown(), focus().
+ *
+ * Rich content support:
+ * - Math formulas via KaTeX (inline $...$ and block $$...$$)
+ * - Code blocks with syntax highlighting and language picker
+ * - Image blocks with caption editing
+ * - Table editing with enhanced UI
+ */
 export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>(
   ({ value, onChange, onFocus, onBlur, className }, ref) => {
     const editorRef = useRef<Editor | null>(null);
     const isExternalUpdate = useRef(false);
 
-    // Expose methods
+    // Expose imperative methods to parent components
     useImperativeHandle(ref, () => ({
       getMarkdown: () => {
         const editor = editorRef.current;
@@ -163,7 +200,7 @@ export const MilkdownEditor = forwardRef<MilkdownEditorRef, MilkdownEditorProps>
           const view = editor.ctx.get(editorViewCtx);
           view.focus();
         } catch {
-          // ignore
+          // Editor not ready, ignore
         }
       },
     }));
